@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Dual User Demo · SkillSwap</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+  <style>
+    .panel { min-height: 520px; }
+    .chat-box { height: 280px; overflow: auto; border: 1px solid #e9ecef; border-radius: .5rem; padding: .75rem; background: #fff; }
+    .msg { padding: .35rem .6rem; border-radius: .5rem; margin-bottom: .35rem; max-width: 80%; }
+    .me { background: #0d6efd; color: #fff; margin-left: auto; }
+    .them { background: #f1f3f5; color: #333; margin-right: auto; }
+  </style>
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg bg-body-tertiary shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">SkillSwap</a>
+      <a class="btn btn-outline-secondary btn-sm ms-auto" href="dashboard.html">Back to Dashboard</a>
+    </div>
+  </nav>
+
+  <main class="container py-4">
+    <div class="d-flex align-items-center justify-content-between mb-3">
+      <h1 class="h4 fw-bold mb-0">Dual User Simulation</h1>
+      <button id="resetDemo" class="btn btn-outline-danger btn-sm">Reset Demo Data</button>
+    </div>
+
+    <div class="row g-4">
+      <!-- Left: user1 -->
+      <div class="col-12 col-lg-6">
+        <div class="card shadow-sm border-0 panel">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <div>
+                <div class="fw-semibold" id="u1Name">User 1</div>
+                <div class="text-secondary small" id="u1Email">user1@example.com</div>
+              </div>
+              <span class="badge" id="u1Status">Offline</span>
+            </div>
+            <div class="small text-secondary mb-2">Teach: <span id="u1Teach"></span></div>
+            <div class="small text-secondary mb-3">Learn: <span id="u1Learn"></span></div>
+
+            <div class="chat-box mb-2" id="u1Chat"></div>
+            <form class="d-flex gap-2 mb-3" id="u1Form">
+              <input class="form-control" id="u1Input" placeholder="Message as user1..." />
+              <button class="btn btn-primary" type="submit">Send</button>
+            </form>
+
+            <div class="border-top pt-3">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <div class="fw-semibold">Schedule Preview</div>
+                <small class="text-secondary">Upcoming</small>
+              </div>
+              <ul id="u1Events" class="small mb-2"></ul>
+              <form class="row g-2" id="u1Cal">
+                <div class="col-6"><input type="date" id="u1Date" class="form-control" required></div>
+                <div class="col-6"><input type="time" id="u1Time" class="form-control" required></div>
+                <div class="col-12"><input type="text" id="u1Skill" class="form-control" placeholder="Skill" required></div>
+                <div class="col-12 d-flex justify-content-end"><button class="btn btn-success btn-sm" type="submit">Add</button></div>
+              </form>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Right: user2 -->
+      <div class="col-12 col-lg-6">
+        <div class="card shadow-sm border-0 panel">
+          <div class="card-body">
+            <div class="d-flex justify-content-between align-items-center mb-2">
+              <div>
+                <div class="fw-semibold" id="u2Name">User 2</div>
+                <div class="text-secondary small" id="u2Email">user2@example.com</div>
+              </div>
+              <span class="badge" id="u2Status">Offline</span>
+            </div>
+            <div class="small text-secondary mb-2">Teach: <span id="u2Teach"></span></div>
+            <div class="small text-secondary mb-3">Learn: <span id="u2Learn"></span></div>
+
+            <div class="chat-box mb-2" id="u2Chat"></div>
+            <form class="d-flex gap-2 mb-3" id="u2Form">
+              <input class="form-control" id="u2Input" placeholder="Message as user2..." />
+              <button class="btn btn-primary" type="submit">Send</button>
+            </form>
+
+            <div class="border-top pt-3">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <div class="fw-semibold">Schedule Preview</div>
+                <small class="text-secondary">Upcoming</small>
+              </div>
+              <ul id="u2Events" class="small mb-2"></ul>
+              <form class="row g-2" id="u2Cal">
+                <div class="col-6"><input type="date" id="u2Date" class="form-control" required></div>
+                <div class="col-6"><input type="time" id="u2Time" class="form-control" required></div>
+                <div class="col-12"><input type="text" id="u2Skill" class="form-control" placeholder="Skill" required></div>
+                <div class="col-12 d-flex justify-content-end"><button class="btn btn-success btn-sm" type="submit">Add</button></div>
+              </form>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <footer class="py-4 bg-body-tertiary border-top mt-5">
+    <div class="container d-flex flex-column flex-sm-row align-items-center justify-content-between gap-3">
+      <div class="text-secondary">© <span id="year"></span> SkillSwap</div>
+      <div class="d-flex gap-3">
+        <a class="text-secondary text-decoration-none" href="mailto:hello@skillswap.example">Contact</a>
+        <a class="text-secondary text-decoration-none" href="#">Twitter</a>
+        <a class="text-secondary text-decoration-none" href="#">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./assets/js/demo.js"></script>
+</body>
+</html>

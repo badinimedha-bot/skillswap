@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>SkillSwap — Swap Skills, Learn & Teach Together</title>
+  <meta name="description" content="Swap skills, learn and teach together. Find your perfect learning match and explore trending skills." />
+
+  <!-- Bootstrap CSS -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+  <!-- Bootstrap Icons -->
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+  <!-- App CSS -->
+  <link rel="stylesheet" href="/assets/css/styles.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><circle cx='50' cy='50' r='46' fill='%231a2a6c'/><path d='M35 60c0-8 8-10 8-20a12 12 0 1 1 24 0c0 10 8 12 8 20a20 20 0 0 1-40 0z' fill='%23fff'/></svg>">
+</head>
+
+<body>
+  <!-- Navbar -->
+  <nav class="navbar navbar-expand-lg bg-body-tertiary shadow-sm sticky-top">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#">SkillSwap</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link active" aria-current="page" href="#">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="/login.html">Login</a></li>
+          <li class="nav-item ms-lg-2"><a class="btn btn-primary" href="/signup.html">Sign Up</a></li>
+        </ul>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Hero -->
+  <section class="hero position-relative overflow-hidden">
+    <div class="container py-5">
+      <div class="row align-items-center">
+        <div class="col-lg-6 text-center text-lg-start">
+          <h1 class="display-5 fw-bold text-dark mb-3">Swap Skills, Learn & Teach Together</h1>
+          <p class="lead text-dark-50 mb-4">Join a community where everyone is both a learner and a mentor. Discover trending skills, share what you know, and find your perfect match.</p>
+          <div class="d-flex flex-column flex-sm-row gap-3">
+            <a class="btn btn-dark btn-lg" id="findMatchBtn"><i class="bi bi-stars me-2"></i>Find My Match</a>
+            <a class="btn btn-outline-dark btn-lg" href="#bot"><i class="bi bi-chat-dots me-2"></i>Ask the Skill Bot</a>
+          </div>
+          <div class="mt-4">
+            <span class="badge bg-dark-subtle text-dark me-2">#WebDevelopment</span>
+            <span class="badge bg-dark-subtle text-dark me-2">#GraphicDesign</span>
+            <span class="badge bg-dark-subtle text-dark">#LanguageLearning</span>
+          </div>
+        </div>
+        <div class="col-lg-6 position-relative mt-5 mt-lg-0">
+          <!-- Inline SVG Illustration: two people exchanging a light bulb -->
+          <div class="illustration-wrap mx-auto">
+            <svg class="hero-illustration" viewBox="0 0 720 520" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="People exchanging ideas">
+              <defs>
+                <linearGradient id="grad1" x1="0%" y1="0%" x2="100%" y2="100%">
+                  <stop offset="0%" stop-color="#a1c4fd"/>
+                  <stop offset="100%" stop-color="#c2e9fb"/>
+                </linearGradient>
+                <linearGradient id="bulb" x1="0%" y1="0%" x2="0%" y2="100%">
+                  <stop offset="0%" stop-color="#fff2a8"/>
+                  <stop offset="100%" stop-color="#ffd166"/>
+                </linearGradient>
+              </defs>
+              <rect x="0" y="360" width="720" height="160" fill="url(#grad1)" opacity="0.7"/>
+              <!-- Person Left -->
+              <circle cx="180" cy="180" r="60" fill="#2d6cdf"/>
+              <rect x="140" y="230" rx="30" ry="30" width="80" height="140" fill="#5b8af7"/>
+              <!-- Person Right -->
+              <circle cx="540" cy="180" r="60" fill="#ef476f"/>
+              <rect x="500" y="230" rx="30" ry="30" width="80" height="140" fill="#ff7a98"/>
+              <!-- Arms exchanging bulb -->
+              <path d="M220 280 C300 260, 420 260, 500 280" fill="none" stroke="#3a3a3a" stroke-width="12" stroke-linecap="round"/>
+              <path d="M220 300 C300 320, 420 320, 500 300" fill="none" stroke="#3a3a3a" stroke-width="12" stroke-linecap="round"/>
+              <!-- Bulb -->
+              <g class="bulb">
+                <ellipse cx="360" cy="290" rx="36" ry="46" fill="url(#bulb)"/>
+                <rect x="345" y="318" width="30" height="16" rx="4" fill="#8d6e63"/>
+                <path d="M348 334 h24" stroke="#8d6e63" stroke-width="6" stroke-linecap="round"/>
+                <circle cx="360" cy="256" r="6" fill="#ffd166">
+                  <animate attributeName="r" values="4;8;4" dur="2.4s" repeatCount="indefinite"/>
+                </circle>
+              </g>
+              <!-- Decorative sparks -->
+              <g stroke="#ffd166" stroke-width="4" stroke-linecap="round">
+                <path d="M360 220 v-18"/>
+                <path d="M330 230 l-14 -14"/>
+                <path d="M390 230 l14 -14"/>
+              </g>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- gradient background layers -->
+    <div class="gradient-bg layer-1"></div>
+    <div class="gradient-bg layer-2"></div>
+  </section>
+
+  <!-- About -->
+  <section id="about" class="py-5 bg-light">
+    <div class="container">
+      <div class="row align-items-center g-4">
+        <div class="col-lg-7">
+          <h2 class="fw-bold mb-3">Learn by teaching, teach by learning</h2>
+          <p class="mb-0">SkillSwap connects people who want to learn with others who can teach. Exchange knowledge in design, development, languages, music, and more. Start with trending skills suggested by our bot or jump straight into finding your match.</p>
+        </div>
+        <div class="col-lg-5">
+          <div class="card shadow-sm border-0">
+            <div class="card-body">
+              <h5 class="card-title mb-3"><i class="bi bi-graph-up-arrow me-2"></i>Trending Skills</h5>
+              <ul class="list-unstyled mb-0" id="trendingList">
+                <!-- populated by JS -->
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Chatbot Widget -->
+  <div id="bot" class="skill-bot">
+    <button class="bot-toggle btn btn-primary shadow" id="botToggle" aria-expanded="false" aria-controls="botPanel">
+      <i class="bi bi-chat-dots"></i>
+    </button>
+    <div class="bot-panel card shadow-lg" id="botPanel" hidden>
+      <div class="card-header d-flex align-items-center justify-content-between">
+        <span class="fw-semibold"><i class="bi bi-magic me-2"></i>Skill Suggestion Bot</span>
+        <button class="btn btn-sm btn-outline-secondary" id="botClose" aria-label="Close">
+          <i class="bi bi-x-lg"></i>
+        </button>
+      </div>
+      <div class="card-body bot-body">
+        <div class="bot-messages" id="botMessages" aria-live="polite"></div>
+      </div>
+      <div class="card-footer">
+        <form id="botForm" class="d-flex gap-2">
+          <input type="text" class="form-control" id="botInput" placeholder="Ask e.g. 'Suggest design skills'" aria-label="Type your interest" />
+          <button class="btn btn-primary" type="submit"><i class="bi bi-send"></i></button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer class="py-4 bg-body-tertiary border-top mt-5">
+    <div class="container d-flex flex-column flex-sm-row align-items-center justify-content-between gap-3">
+      <div class="text-secondary">© <span id="year"></span> SkillSwap</div>
+      <div class="d-flex gap-3">
+        <a class="text-secondary text-decoration-none" href="mailto:hello@skillswap.example">Contact</a>
+        <a class="text-secondary text-decoration-none" href="#">Twitter</a>
+        <a class="text-secondary text-decoration-none" href="#">LinkedIn</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Bootstrap JS -->
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
+  <!-- App JS -->
+  <script src="/assets/js/main.js"></script>
+</body>
+</html>

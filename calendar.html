@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Schedule Swap · SkillSwap</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg bg-body-tertiary shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">SkillSwap</a>
+      <a class="btn btn-outline-secondary btn-sm ms-auto" href="dashboard.html">Back to Dashboard</a>
+    </div>
+  </nav>
+
+  <main class="container py-4" style="max-width: 720px;">
+    <h1 class="h4 fw-bold mb-3">Schedule Swap</h1>
+    <div class="text-secondary mb-3">With: <span id="peer"></span></div>
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <form id="calForm" class="row g-3">
+          <div class="col-12 col-md-6">
+            <label class="form-label" for="date">Date</label>
+            <input type="date" id="date" class="form-control" required>
+          </div>
+          <div class="col-12 col-md-6">
+            <label class="form-label" for="time">Time</label>
+            <input type="time" id="time" class="form-control" required>
+          </div>
+          <div class="col-12">
+            <label class="form-label" for="note">Notes (optional)</label>
+            <textarea id="note" class="form-control" rows="2" placeholder="Agenda, topics..."></textarea>
+          </div>
+          <div class="col-12 d-flex justify-content-end">
+            <button class="btn btn-success" type="submit"><i class="bi bi-check2"></i> Confirm</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <div class="card shadow-sm border-0 mt-4">
+      <div class="card-body">
+        <div class="d-flex justify-content-between align-items-center mb-2">
+          <h2 class="h6 fw-bold mb-0">Scheduled with <span id="peerTitle">—</span></h2>
+          <small class="text-secondary" id="eventsCount">0 upcoming</small>
+        </div>
+        <ul id="eventsList" class="list-group list-group-flush"></ul>
+      </div>
+    </div>
+  </main>
+
+  <script>
+    const params = new URLSearchParams(location.search);
+    const peer = params.get('with') || 'Partner';
+    document.getElementById('peer').textContent = peer;
+    document.getElementById('peerTitle').textContent = peer;
+    const meEmail = sessionStorage.getItem('userEmail') || localStorage.getItem('userEmail') || 'me';
+
+    function renderEvents(){
+      const key = `events:${meEmail}`;
+      const list = JSON.parse(localStorage.getItem(key) || '[]').filter(e => (e.peer||'').toLowerCase() === (peer||'').toLowerCase());
+      const ul = document.getElementById('eventsList');
+      const countEl = document.getElementById('eventsCount');
+      ul.innerHTML = '';
+      countEl.textContent = `${list.length} ${list.length===1?'upcoming':'upcoming'}`;
+      if(list.length === 0){
+        const li = document.createElement('li');
+        li.className = 'list-group-item text-secondary';
+        li.textContent = 'No scheduled swaps yet.';
+        ul.appendChild(li);
+        return;
+      }
+      list.sort((a,b) => (a.date+a.time).localeCompare(b.date+b.time));
+      list.forEach(e => {
+        const li = document.createElement('li');
+        li.className = 'list-group-item d-flex justify-content-between align-items-center';
+        const when = `${e.date} · ${e.time}`;
+        li.innerHTML = `<div>
+            <div class="fw-semibold">${when}</div>
+            ${e.note ? `<div class="small text-secondary">${e.note}</div>` : ''}
+          </div>
+          <span class="badge text-bg-light">Upcoming</span>`;
+        ul.appendChild(li);
+      });
+    }
+
+    document.getElementById('calForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      const date = document.getElementById('date').value;
+      const time = document.getElementById('time').value;
+      const note = document.getElementById('note').value.trim();
+      if(!date || !time){ return; }
+      const key = `events:${meEmail}`;
+      const list = JSON.parse(localStorage.getItem(key) || '[]');
+      list.push({ peer, date, time, note, createdAt: new Date().toISOString() });
+      localStorage.setItem(key, JSON.stringify(list));
+      // Mirror to partner so they can also see it
+      const partnerKey = `events:${peer}`;
+      const plist = JSON.parse(localStorage.getItem(partnerKey) || '[]');
+      plist.push({ peer: meEmail, date, time, note, createdAt: new Date().toISOString() });
+      localStorage.setItem(partnerKey, JSON.stringify(plist));
+      renderEvents();
+      alert('Swap scheduled!');
+      // optionally keep on page so they can schedule more
+    });
+    renderEvents();
+
+    // Live update if another tab schedules
+    window.addEventListener('storage', (e) => {
+      if(!e.key) return;
+      if(e.key === `events:${meEmail}` || e.key === `events:${peer}`){
+        renderEvents();
+      }
+    });
+  </script>
+</body>
+</html>

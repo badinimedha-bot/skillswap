@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Profile · SkillSwap</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+  <link rel="stylesheet" href="./assets/css/styles.css" />
+</head>
+<body>
+  <nav class="navbar navbar-expand-lg bg-body-tertiary shadow-sm">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">SkillSwap</a>
+      <a class="btn btn-outline-secondary btn-sm ms-auto" href="dashboard.html">Back to Dashboard</a>
+    </div>
+  </nav>
+
+  <main class="container py-5" style="max-width: 840px;">
+    <h1 class="h3 fw-bold mb-4">My Profile</h1>
+
+    <div class="card shadow-sm border-0">
+      <div class="card-body">
+        <form id="profileForm" class="row g-4">
+          <div class="col-12 d-flex align-items-center gap-3">
+            <img id="avatarPreview" src="https://api.dicebear.com/7.x/avataaars/svg?seed=skillswap" alt="avatar" width="80" height="80" class="rounded-circle border">
+            <div>
+              <label class="form-label" for="avatarFile">Profile picture</label>
+              <input type="file" id="avatarFile" class="form-control" accept="image/*">
+              <div class="form-text">PNG/JPG recommended. Stored locally for preview.</div>
+            </div>
+          </div>
+
+          <div class="col-12 col-md-6">
+            <label class="form-label" for="name">Name</label>
+            <input class="form-control" id="name" required>
+          </div>
+          <div class="col-12 col-md-6">
+            <label class="form-label" for="email" >Email</label>
+            <input class="form-control" id="email" disabled>
+          </div>
+          <div class="col-12 col-md-6">
+            <label class="form-label" for="location">Location</label>
+            <input class="form-control" id="location" placeholder="City, State">
+          </div>
+          <div class="col-12 col-md-6">
+            <label class="form-label">Joined</label>
+            <input class="form-control" id="joined" disabled>
+          </div>
+
+          <div class="col-12">
+            <label class="form-label" for="bio">Bio / Description</label>
+            <textarea class="form-control" id="bio" rows="3" placeholder="Tell others about yourself..."></textarea>
+          </div>
+
+          <div class="col-12 col-lg-6">
+            <label class="form-label" for="teachInput">What can you teach?</label>
+            <div class="input-group">
+              <input id="teachInput" class="form-control" placeholder="Add a skill you can teach">
+              <button class="btn btn-outline-primary" type="button" id="addTeach">Add</button>
+            </div>
+            <ul id="teachList" class="list-group list-group-flush mt-2"></ul>
+          </div>
+          <div class="col-12 col-lg-6">
+            <label class="form-label" for="learnInput">What do you want to learn?</label>
+            <div class="input-group">
+              <input id="learnInput" class="form-control" placeholder="Add a skill you want to learn">
+              <button class="btn btn-outline-primary" type="button" id="addLearn">Add</button>
+            </div>
+            <ul id="learnList" class="list-group list-group-flush mt-2"></ul>
+          </div>
+
+          <div class="col-12">
+            <button class="btn btn-primary" type="submit">Save</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </main>
+
+  
+  <script>
+    const email = localStorage.getItem('userEmail') || sessionStorage.getItem('userEmail');
+    if(!email){ window.location.href='login.html'; }
+
+    const users = JSON.parse(localStorage.getItem('users') || '[]');
+    const teachKey = `teach:${email}`;
+    const learnKey = `learn:${email}`;
+    const user = users.find(u => (u.email || '').toLowerCase() === (email||'').toLowerCase()) || { name:'', email, location:'', bio:'', createdAt: new Date().toISOString() };
+
+    // Populate fields
+    document.getElementById('name').value = user.name || '';
+    document.getElementById('email').value = email || '';
+    document.getElementById('location').value = user.location || '';
+    document.getElementById('bio').value = user.bio || '';
+    document.getElementById('joined').value = (user.createdAt || new Date().toISOString()).split('T')[0];
+
+    // Avatar
+    const avatarPreview = document.getElementById('avatarPreview');
+    if(user.avatar){ avatarPreview.src = user.avatar; }
+    document.getElementById('avatarFile').addEventListener('change', (e) => {
+      const f = e.target.files[0];
+      if(!f) return;
+      const reader = new FileReader();
+      reader.onload = () => { avatarPreview.src = reader.result; user.avatar = reader.result; };
+      reader.readAsDataURL(f);
+    });
+
+    // Teach/Learn lists
+    const teachList = document.getElementById('teachList');
+    const learnList = document.getElementById('learnList');
+    const teachSkills = JSON.parse(localStorage.getItem(teachKey) || '[]');
+    const learnSkills = JSON.parse(localStorage.getItem(learnKey) || '[]');
+    function renderList(ul, arr){
+      ul.innerHTML='';
+      arr.forEach((s, idx) => {
+        const li = document.createElement('li');
+        li.className = 'list-group-item d-flex justify-content-between align-items-center';
+        li.innerHTML = `<span>${s}</span><button class="btn btn-sm btn-outline-danger" data-idx="${idx}"><i class="bi bi-trash"></i></button>`;
+        ul.appendChild(li);
+      });
+    }
+    renderList(teachList, teachSkills);
+    renderList(learnList, learnSkills);
+
+    document.getElementById('addTeach').addEventListener('click', () => {
+      const v = document.getElementById('teachInput').value.trim();
+      if(!v) return;
+      teachSkills.push(v);
+      localStorage.setItem(teachKey, JSON.stringify(teachSkills));
+      document.getElementById('teachInput').value = '';
+      renderList(teachList, teachSkills);
+    });
+    document.getElementById('addLearn').addEventListener('click', () => {
+      const v = document.getElementById('learnInput').value.trim();
+      if(!v) return;
+      learnSkills.push(v);
+      localStorage.setItem(learnKey, JSON.stringify(learnSkills));
+      document.getElementById('learnInput').value = '';
+      renderList(learnList, learnSkills);
+    });
+    teachList.addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if(!btn) return;
+      const idx = +btn.getAttribute('data-idx');
+      teachSkills.splice(idx,1);
+      localStorage.setItem(teachKey, JSON.stringify(teachSkills));
+      renderList(teachList, teachSkills);
+    });
+    learnList.addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if(!btn) return;
+      const idx = +btn.getAttribute('data-idx');
+      learnSkills.splice(idx,1);
+      localStorage.setItem(learnKey, JSON.stringify(learnSkills));
+      renderList(learnList, learnSkills);
+    });
+
+    // Save profile
+    document.getElementById('profileForm').addEventListener('submit', (e) => {
+      e.preventDefault();
+      user.name = document.getElementById('name').value.trim();
+      user.location = document.getElementById('location').value.trim();
+      user.bio = document.getElementById('bio').value.trim();
+      user.createdAt = user.createdAt || new Date().toISOString();
+      const idx = users.findIndex(u => (u.email||'').toLowerCase() === (email||'').toLowerCase());
+      if(idx >= 0){ users[idx] = user; } else { users.push(user); }
+      localStorage.setItem('users', JSON.stringify(users));
+      alert('Profile saved');
+    });
+  </script>
+</body>
+</html>
